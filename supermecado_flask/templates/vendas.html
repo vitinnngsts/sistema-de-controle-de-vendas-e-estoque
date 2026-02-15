@@ -1,10 +1,33 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <title>Title</title>
+    <title>Histórico de Vendas</title>
 </head>
 <body>
+
+<h1>Histórico de Vendas</h1>
+
+<a href="/">Voltar</a>
+
+<hr>
+
+{% for venda in vendas %}
+    <h3>Venda #{{ venda.id }}</h3>
+    <p>Data: {{ venda.data }}</p>
+    <p>Total: R$ {{ venda.total }}</p>
+
+    <ul>
+        {% for item in venda.itens %}
+            <li>
+                Produto: {{ item.produto.nome }} |
+                Quantidade: {{ item.quantidade }} |
+                Preço unitário: R$ {{ item.preco_unitario }}
+            </li>
+        {% endfor %}
+    </ul>
+
+    <hr>
+{% endfor %}
 
 </body>
 </html>

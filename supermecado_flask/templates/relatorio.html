@@ -5,6 +5,27 @@
     <title>Title</title>
 </head>
 <body>
+<h2>Relatório de Vendas</h2>
+
+<form method="GET">
+    <input type="date" name="inicio" required>
+    <input type="date" name="fim" required>
+    <button type="submit">Filtrar</button>
+</form>
+
+<hr>
+
+<p>Total vendido: <strong>R$ {{ total }}</strong></p>
+
+<ul>
+    {% for venda in vendas %}
+        <li>
+            Venda #{{ venda.id }} — R$ {{ venda.total }}
+        </li>
+    {% endfor %}
+</ul>
+
+<a href="/">Voltar</a>
 
 </body>
 </html>
